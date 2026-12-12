@@ -56,4 +56,4 @@ A heavy blow that lands and then thuds (hammer on the floor after the target) is
 | Hit `t` between two keys | Contact key and hit share one `t` |
 | Same stop for jab and smash | Use the table |
 
-Next skill: pixel-motion-review prints `Carried past the contact drawing` and the drawing each hit lands on.
+Then run pixel-motion-review: it prints `Carried past the contact drawing` and the drawing each hit lands on.

@@ -63,4 +63,4 @@ Rise and fall must not mirror each other: on the way up the arms lead upward, on
 | A smear painted on the take-off | None: the stretch drawing is the smear. A painted streak reads as a blade |
 | A long dead tail of identical standing drawings | End on the settle; cut the rest |
 
-Next skill: pixel-motion-review flags skating and prints which drawing each part starts on.
+Then run pixel-motion-review: it flags skating and prints which drawing each part starts on.

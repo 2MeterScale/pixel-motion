@@ -73,6 +73,6 @@ Street Fighter II reference (60 fps frames, startup/active/recovery): Ryu standi
 | Wind-up as a long even climb | Fast out of rest, most of the time spent near the extreme |
 | Speeding up by shortening everything | Remove in-betweens from the blow; keep the holds |
 
-Next skill: pixel-motion-review prints the real hold list (`pose holds (ms)`); compare it with the sheet.
+Then run pixel-motion-review: it prints the real hold list (`pose holds (ms)`); compare it with the sheet.
 
 The contact drawing and its freeze count as one hold (for example 67 + 150 ms).

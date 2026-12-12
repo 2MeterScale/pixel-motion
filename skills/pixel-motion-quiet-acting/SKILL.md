@@ -11,7 +11,7 @@ metadata:
 
 Slow does not mean many in-betweens. At 24 x 38 px a slow move is **a few drawings held for a long, uneven time**; an eased segment across it redraws the body every step with 1-2 px of difference and the eye sees crawling pixels, not a figure turning.
 
-**REQUIRED BACKGROUND:** pixel-motion-timing (steps, `"snap"`), pixel-motion-review (`measure.mjs`).
+**Read first:** pixel-motion-timing (steps, `"snap"`) and pixel-motion-review (`measure.mjs`).
 
 Tested on the stock body only (one idle loop; a turn from `yaw` 0 to 1.9, written twice from this skill), judged on strips, not in motion. Known leftover: the pivot foot shifts 1 px at Plant and at Past.
 

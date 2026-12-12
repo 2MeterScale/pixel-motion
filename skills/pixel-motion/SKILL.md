@@ -47,7 +47,7 @@ Untrained acts fail the same way every time (measured on baselines): every drawi
 6. **The fast part.** Next skill: pixel-motion-smears (any limb that crosses the body 12 px or more in under 83 ms; not a jump's take-off, where the whole body moves).
 7. **Measure before showing.** Next skill: pixel-motion-review. No act is shown without its numbers.
 
-**An act with no blow** (idle, breathing, a weight shift, a slow turn): Next skill: pixel-motion-quiet-acting, in place of the weight, smears and impact steps.
+**An act with no blow** (idle, breathing, a weight shift, a slow turn): use pixel-motion-quiet-acting, in place of the weight, smears and impact steps.
 
 ## Engine facts every department relies on (pixelfx 0.3)
 
@@ -62,7 +62,7 @@ Untrained acts fail the same way every time (measured on baselines): every drawi
 
 ## Worked example
 
-`example-punch.js` beside this file (with `smear.js` from pixel-motion-smears) is one act that passes every department; each line is tagged with the skill that asked for it. Read it before writing your first act.
+`example-punch.js` (in this folder) with `smear.js` from pixel-motion-smears is one act that passes every department; each line is tagged with the skill that asked for it. It runs only inside a pixelfx checkout: copy it to `src/fx/<category>/` and copy `smear.js` to the same folder as `_smear.js`. Read it before writing your first act.
 
 ## Sources
 

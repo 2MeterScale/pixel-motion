@@ -52,4 +52,4 @@ Arms reach about 15 px from the shoulder (y near -29), legs 17 px. To reach furt
 | Contact pose with a bent, comfortable arm | Straighten it; step the body in if it cannot reach |
 | Same arms on the way up and the way down | Arms lead the rise, trail the fall |
 
-Next skill: pixel-motion-timing gives each of these poses its hold.
+Next: pixel-motion-timing gives each of these poses its hold.
