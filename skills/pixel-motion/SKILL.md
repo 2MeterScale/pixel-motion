@@ -1,6 +1,6 @@
 ---
 name: pixel-motion
-description: "Use when animating a pixel-art character in code (pixelfx acts, pose keys, sprite frames) - attacks, hits, jumps, landings - or when such a motion looks stiff, floaty, weightless, evenly paced, sliding, or like a slideshow, and before showing any animated act to its reviewer. ドット絵キャラのアニメーションをコードで作る・直す時（攻撃、被弾、ジャンプ、着地）、動きが硬い、ふわふわ、一定のテンポ、滑る、紙芝居に見える時の入口。"
+description: "Use when animating a pixel-art character in code (e.g. pixelfx acts, pose keys, sprite frames) - attacks, hits, jumps, landings - or when such a motion looks stiff, floaty, weightless, evenly paced, sliding, or like a slideshow, and before showing any animated act to its reviewer. ドット絵キャラのアニメーションをコードで作る・直す時（攻撃、被弾、ジャンプ、着地）、動きが硬い、ふわふわ、一定のテンポ、滑る、紙芝居に見える時の入口。"
 license: MIT
 compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
 metadata:
