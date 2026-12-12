@@ -21,6 +21,7 @@ Untrained acts fail the same way every time (measured on baselines): every drawi
 
 | Word | Meaning |
 |---|---|
+| department | one skill of this set that owns one concern (timing, posing, weight, smears, impact, secondary, quiet acting, review) |
 | act | one animation written as code in pixelfx's format (`meta`, keyed poses, `hits`, an effect layer) |
 | key, pose | a keyed set of body fields (`crouch`, `lean`, `fx`, ...) at a time; the body is drawn from them |
 | drawing | one distinct picture of the body that stays on screen for a while; a hold is how long it stays |
