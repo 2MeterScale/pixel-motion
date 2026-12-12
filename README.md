@@ -1,15 +1,22 @@
 # pixel-motion
 
-Agent skills (for Claude Code and compatible agents) for animating pixel-art characters in code: timing, key poses, weight, smears, impacts, secondary motion and quiet acting, plus a review step that measures the motion as numbers instead of judging a still strip. They are written for acts drawn in code with [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx), but the rules (hold lengths, hit-stop, smear counts, settle values) apply to any frame-by-frame pixel animation.
+Agent skills (Agent Skills format, usable from any compatible agent harness) for animating pixel-art characters in code: timing, key poses, weight, smears, impacts, secondary motion and quiet acting, plus a review step that measures the motion as numbers instead of judging a still strip. They are written for acts drawn in code with [patch-gg/pixelfx](https://github.com/patch-gg/pixelfx), but the rules (hold lengths, hit-stop, smear counts, settle values) apply to any frame-by-frame pixel animation.
 
 ## Install
 
-```sh
-git clone <this repo> pixel-motion
-cp -R pixel-motion/skills/* ~/.claude/skills/
-```
+Each skill is a folder with a `SKILL.md` (Agent Skills format). Install all nine side by side in one skills directory, keeping the real files in one place and linking to them.
 
-`measure.mjs` needs Node.js and a pixelfx checkout (`node measure.mjs <category>/<name> --root <pixelfx folder>`). `example-punch.js` and `smear.js` are written against pixelfx's act format.
+| Harness | Project | User |
+|---|---|---|
+| Claude Code | `.claude/skills/` | `~/.claude/skills/` |
+| Codex CLI | `.agents/skills/` | `~/.agents/skills/` |
+| Gemini CLI | `.gemini/skills/` or `.agents/skills/` | `~/.gemini/skills/` or `~/.agents/skills/` |
+| OpenCode, Goose | `.agents/skills/` (also `.claude/skills/`) | `~/.agents/skills/` |
+| VS Code / Copilot | `.github/skills/` | `~/.copilot/skills/` |
+
+Example: `ln -s "$PWD"/skills/* ~/.claude/skills/`. If your harness has no skills, add one line to its always-on file (AGENTS.md or equivalent): "for pixel-art animation work, read `skills/pixel-motion/SKILL.md` first". Tool-by-tool differences: `skills/pixel-motion/references/harnesses.md`.
+
+`measure.mjs` needs Node.js 18+ and a pixelfx checkout (`node measure.mjs <category>/<name> --root <pixelfx folder>`). `example-punch.js` and `smear.js` are written against pixelfx's act format.
 
 ## Skills
 
@@ -39,4 +46,4 @@ MIT, see `LICENSE`. Outside sources are credited in `THIRD_PARTY.md`.
 
 コードで描くドット絵キャラクターのアニメーション用エージェントスキル集です。タイミング、キーポーズ、重さ、スミア、衝撃、二次運動、静かな演技、そして動きを数値で測るレビューを含みます。[patch-gg/pixelfx](https://github.com/patch-gg/pixelfx) 向けに書いてありますが、規則自体はコマ打ちのドット絵全般に使えます。
 
-導入: `skills/` の中身を `~/.claude/skills/` にコピーします。入口は `pixel-motion` です。`measure.mjs` は Node.js と pixelfx が必要です。出典は `skills/pixel-motion/SOURCES.md` と `THIRD_PARTY.md`。ライセンスは MIT です。
+導入: `skills/` の中身を、使う道具のスキル置き場（上の表）に並べて置きます。入口は `pixel-motion` です。`measure.mjs` は Node.js と pixelfx が必要です。出典は `skills/pixel-motion/SOURCES.md` と `THIRD_PARTY.md`。ライセンスは MIT です。

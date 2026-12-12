@@ -1,6 +1,10 @@
 ---
 name: pixel-motion-timing
-description: Use when deciding how long each drawing of a pixel-art animation is held - before writing pose keys for an attack, jump or reaction - or when a finished motion reads as even, mechanical, floaty or slideshow-like, or when every key sits on the same 1/12 s grid.
+description: "Use when deciding how long each drawing of a pixel-art animation is held - before writing pose keys for an attack, jump or reaction - or when a finished motion reads as even, mechanical, floaty or slideshow-like, or when every key sits on the same 1/12 s grid. コマの長さ（ホールド）、タメとツメ、テンポが一定すぎる、機械的、紙芝居に見える時。"
+license: MIT
+compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
+metadata:
+  family: pixel-motion
 ---
 
 # Pixel motion: timing
@@ -58,7 +62,7 @@ Street Fighter II reference (60 fps frames, startup/active/recovery): Ryu standi
 ## pixelfx mechanics
 
 - Eased segment length = whole steps: `[t0, A], [t0 + 3 * STEP, B, "out"]`. Otherwise a 17 ms sliver is drawn.
-- `"out"` slows into the key (use into every extreme: ツメ). `"in"` starts slowly (heavy things leaving rest). Default smoothstep for neutral moves. `"line"` for nothing a body does.
+- `"out"` slows into the key (use into every extreme: ツメ, the held, slowed-in end of a move). `"in"` starts slowly (heavy things leaving rest). Default smoothstep for neutral moves. `"line"` for nothing a body does.
 - A hold is two keys with the same pose, or the gap before a `"snap"`. In a one-shot act the engine adds its own 1 px breath to a hold over 0.4 s between near-identical keys: for a dead-still hold key the same pose again every 4 steps or less (pixel-motion-quiet-acting).
 
 ## Common mistakes
@@ -69,6 +73,6 @@ Street Fighter II reference (60 fps frames, startup/active/recovery): Ryu standi
 | Wind-up as a long even climb | Fast out of rest, most of the time spent near the extreme |
 | Speeding up by shortening everything | Remove in-betweens from the blow; keep the holds |
 
-REQUIRED SUB-SKILL: pixel-motion-review prints the real hold list (`pose holds (ms)`); compare it with the sheet.
+Next skill: pixel-motion-review prints the real hold list (`pose holds (ms)`); compare it with the sheet.
 
 The contact drawing and its freeze count as one hold (for example 67 + 150 ms).

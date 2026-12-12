@@ -1,6 +1,10 @@
 ---
 name: pixel-motion-weight
-description: Use when a pixel-art character must feel heavy or light - jumps, falls, landings, big weapons, armour, steps and lunges across the floor - or when a motion looks floaty, weightless, skating or sliding, or a heavy version differs from the light one only by being slower.
+description: "Use when a pixel-art character must feel heavy or light - jumps, falls, landings, big weapons, armour, steps and lunges across the floor - or when a motion looks floaty, weightless, skating or sliding, or a heavy version differs from the light one only by being slower. 重さ・軽さ、ジャンプ、落下、着地、大きな武器、足が滑る、ふわふわする時。"
+license: MIT
+compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
+metadata:
+  family: pixel-motion
 ---
 
 # Pixel motion: weight
@@ -59,4 +63,4 @@ Rise and fall must not mirror each other: on the way up the arms lead upward, on
 | A smear painted on the take-off | None: the stretch drawing is the smear. A painted streak reads as a blade |
 | A long dead tail of identical standing drawings | End on the settle; cut the rest |
 
-REQUIRED SUB-SKILL: pixel-motion-review flags skating and prints which drawing each part starts on.
+Next skill: pixel-motion-review flags skating and prints which drawing each part starts on.

@@ -1,6 +1,10 @@
 ---
 name: pixel-motion-impact
-description: Use when a pixel-art animation contains a hit, a landing or any contact - choosing hit-stop, shake, push-back, the contact drawing and what follows it - or when a hit feels soft, a spark hides the body, the strike stops dead on contact, or a heavy and a light hit feel the same.
+description: "Use when a pixel-art animation contains a hit, a landing or any contact - choosing hit-stop, shake, push-back, the contact drawing and what follows it - or when a hit feels soft, a spark hides the body, the strike stops dead on contact, or a heavy and a light hit feel the same. ヒット、着地、接触、ヒットストップ、揺れ、手応えが弱い、火花で体が隠れる、当たって止まる時。"
+license: MIT
+compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
+metadata:
+  family: pixel-motion
 ---
 
 # Pixel motion: impact
@@ -52,4 +56,4 @@ A heavy blow that lands and then thuds (hammer on the floor after the target) is
 | Hit `t` between two keys | Contact key and hit share one `t` |
 | Same stop for jab and smash | Use the table |
 
-REQUIRED SUB-SKILL: pixel-motion-review prints `Carried past the contact drawing` and the drawing each hit lands on.
+Next skill: pixel-motion-review prints `Carried past the contact drawing` and the drawing each hit lands on.

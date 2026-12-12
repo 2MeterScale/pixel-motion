@@ -1,9 +1,15 @@
 ---
 name: pixel-motion
-description: Use when animating a pixel-art character in code (pixelfx acts, pose keys, sprite frames) - attacks, hits, jumps, landings - or when such a motion looks stiff, floaty, weightless, evenly paced, sliding, or like a slideshow, and before showing any animated act to its owner.
+description: "Use when animating a pixel-art character in code (pixelfx acts, pose keys, sprite frames) - attacks, hits, jumps, landings - or when such a motion looks stiff, floaty, weightless, evenly paced, sliding, or like a slideshow, and before showing any animated act to its reviewer. ドット絵キャラのアニメーションをコードで作る・直す時（攻撃、被弾、ジャンプ、着地）、動きが硬い、ふわふわ、一定のテンポ、滑る、紙芝居に見える時の入口。"
+license: MIT
+compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
+metadata:
+  family: pixel-motion
 ---
 
 # Pixel motion (director)
+
+Harness differences (where skills live, how to open an image, what to do without sub-agents): `references/harnesses.md`. A "skill" below means a sibling folder of this set, read as a whole before use.
 
 ## Overview
 
@@ -11,17 +17,36 @@ A pixel act looks good when the **time is uneven, the body moves in order, and t
 
 Untrained acts fail the same way every time (measured on baselines): every drawing held 83 ms, every part starting on the same drawing, a planted pose sliding along the floor, an after-image used in place of a smear, nothing carried past contact.
 
+## Words used in this set
+
+| Word | Meaning |
+|---|---|
+| act | one animation written as code in pixelfx's format (`meta`, keyed poses, `hits`, an effect layer) |
+| key, pose | a keyed set of body fields (`crouch`, `lean`, `fx`, ...) at a time; the body is drawn from them |
+| drawing | one distinct picture of the body that stays on screen for a while; a hold is how long it stays |
+| step | 1/12 s (83 ms): the rate at which limbs change between eased keys |
+| hold | how long one drawing stays (ms); "uneven holds" is the core of good timing |
+| `"snap"`, `"out"`, `"in"`, `"line"` | key easings: jump on the key; slow into the key; start slowly; linear |
+| smear | one opaque drawing of a limb stretched along its path, shown for 1-2 frames (オバケ) |
+| hit-stop (`stop`) | freezing everything for a moment at contact so the hit reads |
+| carry-through, overshoot, settle | the striking part going 2-4 px past contact; a part going 1-2 px past rest; the small returns that end the move |
+| ghost | pixelfx after-images of the whole body (for dashes, not smears) |
+| stock body | pixelfx's default 24 x 38 px figure; all sizes in px are tuned on it |
+| baseline | an act written without these skills, measured to find the usual faults |
+| flag | a line of `measure.mjs` output marked `FLAG`: a rule the act breaks |
+| ツメ | holding and slowing into an extreme pose |
+
 ## Order of work
 
-1. **Timing sheet first.** REQUIRED SUB-SKILL: pixel-motion-timing. Beats and holds in ms, before any pose.
-2. **Key poses.** REQUIRED SUB-SKILL: pixel-motion-posing.
-3. **Order inside the body.** REQUIRED SUB-SKILL: pixel-motion-secondary.
-4. **Where the mass is.** REQUIRED SUB-SKILL: pixel-motion-weight (always for jumps, landings, heavy weapons, any travel across the floor).
-5. **Contact.** REQUIRED SUB-SKILL: pixel-motion-impact (any hit or landing).
-6. **The fast part.** REQUIRED SUB-SKILL: pixel-motion-smears (any limb that crosses the body 12 px or more in under 83 ms; not a jump's take-off, where the whole body moves).
-7. **Measure before showing.** REQUIRED SUB-SKILL: pixel-motion-review. No act is shown without its numbers.
+1. **Timing sheet first.** Next skill: pixel-motion-timing. Beats and holds in ms, before any pose.
+2. **Key poses.** Next skill: pixel-motion-posing.
+3. **Order inside the body.** Next skill: pixel-motion-secondary.
+4. **Where the mass is.** Next skill: pixel-motion-weight (always for jumps, landings, heavy weapons, any travel across the floor).
+5. **Contact.** Next skill: pixel-motion-impact (any hit or landing).
+6. **The fast part.** Next skill: pixel-motion-smears (any limb that crosses the body 12 px or more in under 83 ms; not a jump's take-off, where the whole body moves).
+7. **Measure before showing.** Next skill: pixel-motion-review. No act is shown without its numbers.
 
-**An act with no blow** (idle, breathing, a weight shift, a slow turn): REQUIRED SUB-SKILL: pixel-motion-quiet-acting, in place of the weight, smears and impact steps.
+**An act with no blow** (idle, breathing, a weight shift, a slow turn): Next skill: pixel-motion-quiet-acting, in place of the weight, smears and impact steps.
 
 ## Engine facts every department relies on (pixelfx 0.3)
 

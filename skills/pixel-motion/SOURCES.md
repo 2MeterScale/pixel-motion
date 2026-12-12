@@ -9,7 +9,7 @@ jump arc and fall spacing, secondary lag and settle values are adapted from
 `81-impacts-and-game-feel`. That skill drives Aseprite; these skills restate its motion rules for
 code-drawn acts in **patch-gg/pixelfx** (MIT) and add what baseline tests showed was missing.
 
-## Research
+## Research (read 2026-11-11)
 
 - Mariel Cartwright, "Fluid and Powerful Animation Within Frame Restrictions" (GDC, Skullgirls): anticipation,
   smear, main key, return; uneven holds; one overshoot frame; breaking the body; hit-stop by strength.
@@ -37,7 +37,7 @@ with `pixel-motion-review/measure.mjs` (light jab, heavy smash, straight punch, 
 
 No outside source. The rules come from the baseline failures (a slow turn drawn as crawl; a front view held longest), the engine source (`src/core/act.js` line 59: the breath condition; `src/core/rig.js` line 95: the head) and one tested idle loop and turn.
 
-## Body form (not used by any skill)
+## Body form (read 2026-11-11, not yet used by any skill)
 
 Capcom's internal guide 「あやしい美術解剖図 ― スプライトデッサンの基礎」 (fighting-game dot team, Vampire era), 14 pages published by Capcom on 2017-04-03 (column "アートの話 No.001", `game.capcom.com/cfn/sfv/column/131606`; read from the Internet Archive snapshot 20181230023855). Two half-pages checked by eye, the rest by transcription.
 

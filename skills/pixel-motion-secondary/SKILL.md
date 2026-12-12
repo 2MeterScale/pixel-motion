@@ -1,6 +1,10 @@
 ---
 name: pixel-motion-secondary
-description: Use when the parts of a pixel-art character's body all start and stop on the same drawing - the motion looks like a rigid puppet or a pose-to-pose slideshow - or when adding lead and follow, overlap, drag, follow-through, overshoot and settle to hips, head, off hand, weapon, hair or cloth.
+description: "Use when the parts of a pixel-art character's body all start and stop on the same drawing - the motion looks like a rigid puppet or a pose-to-pose slideshow - or when adding lead and follow, overlap, drag, follow-through, overshoot and settle to hips, head, off hand, weapon, hair or cloth. 二次運動、先導と遅れ、オーバーラップ、行き過ぎと落ち着き、体の各部が同時に動いて操り人形に見える時。"
+license: MIT
+compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
+metadata:
+  family: pixel-motion
 ---
 
 # Pixel motion: lead, follow and settle

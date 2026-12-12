@@ -1,6 +1,10 @@
 ---
 name: pixel-motion-smears
-description: Use when a limb, fist, foot or body in a pixel-art animation crosses a long distance in one or two frames and reads as a teleport, or when asked for smear frames, distorted or stretched in-between drawings (オバケ, 中割りの歪んだ絵) in the manner of Street Fighter II and other 2D fighting games, or when tempted to use ghost after-images or a glowing streak for speed.
+description: "Use when a limb, fist, foot or body in a pixel-art animation crosses a long distance in one or two frames and reads as a teleport, or when asked for smear frames, distorted or stretched in-between drawings (オバケ, 中割りの歪んだ絵) in the manner of Street Fighter II and other 2D fighting games, or when tempted to use ghost after-images or a glowing streak for speed. スミア、オバケ、中割りの歪んだ絵、瞬間移動に見える速い動き、残像やグローで速さを出したくなった時。"
+license: MIT
+compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
+metadata:
+  family: pixel-motion
 ---
 
 # Pixel motion: smears (the distorted drawing)
@@ -14,14 +18,14 @@ Baselines got this wrong in two ways: `ghost` after-images (soft light blobs beh
 ## Recipe
 
 1. **Clock.** Put the act's `t = 0` on the smear drawing (effects cannot paint earlier). Contact is the next drawing: `HIT = 1 / meta.fps` for a path up to 28 px, two frames with two different smear drawings for anything longer.
-2. **Its own pose.** The smear drawing has its own key, `"snap"`: body already past the middle of the move, leaning into it, one foot off the floor if he steps. Joints may break here (elbow the wrong way, torso too long); nobody sees one frame, everybody feels it.
+2. **Its own pose.** The smear drawing has its own key, `"snap"`: body already past the middle of the move, leaning into it, one foot off the floor if it steps. Joints may break here (elbow the wrong way, torso too long); nobody sees one frame, everybody feels it.
 3. **Paint the limb, stretched.** With `smear.js` (copy it beside the effect as `_smear.js`):
 
 ```js
 import { smear, jointAt, limbColors, between } from "./_smear.js";
 // in create(o):
 const to = jointAt(DRIVE, "handN");                         // where the fist is on the smear drawing
-const from = between(jointAt(LOAD, "handN"), to, 0.3);      // where it was, pulled in so no tail sticks out behind his back
+const from = between(jointAt(LOAD, "handN"), to, 0.3);      // where it was, pulled in so no tail sticks out behind the back
 const colors = limbColors(DRIVE);                           // the body's own two brightest colours and its ink
 // in draw(p), front layer:
 if (t < HIT) smear(p, from, to, colors, { width: 3 });      // exactly one drawing
@@ -60,4 +64,4 @@ if (t < HIT) smear(p, from, to, colors, { width: 3 });      // exactly one drawi
 
 Honest limit: no published source identifies which Street Fighter II drawings are distorted or for how many frames; the durations here follow general 2D-fighter practice and are starting values.
 
-REQUIRED SUB-SKILL: pixel-motion-review (fine strip around the blow).
+Next skill: pixel-motion-review (fine strip around the blow).

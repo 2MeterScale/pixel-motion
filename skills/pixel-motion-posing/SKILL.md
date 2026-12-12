@@ -1,6 +1,10 @@
 ---
 name: pixel-motion-posing
-description: Use when choosing or correcting the key poses of a pixel-art character animation - wind-up, contact, apex, landing, recoil - or when poses look alike, a wind-up reads as standing still, changes are too small to see at sprite size, or left and right sides or rise and fall mirror each other.
+description: "Use when choosing or correcting the key poses of a pixel-art character animation - wind-up, contact, apex, landing, recoil - or when poses look alike, a wind-up reads as standing still, changes are too small to see at sprite size, or left and right sides or rise and fall mirror each other. キーポーズの選び方と直し方、ポーズが似ている、予備動作が見えない、小さいサイズで差が出ない時。"
+license: MIT
+compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
+metadata:
+  family: pixel-motion
 ---
 
 # Pixel motion: posing
@@ -48,4 +52,4 @@ Arms reach about 15 px from the shoulder (y near -29), legs 17 px. To reach furt
 | Contact pose with a bent, comfortable arm | Straighten it; step the body in if it cannot reach |
 | Same arms on the way up and the way down | Arms lead the rise, trail the fall |
 
-REQUIRED SUB-SKILL: pixel-motion-timing gives each of these poses its hold.
+Next skill: pixel-motion-timing gives each of these poses its hold.

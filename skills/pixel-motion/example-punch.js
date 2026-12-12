@@ -66,7 +66,7 @@ export const act = {
 
 export function create(o) {
   const C = fit(o.palette, 7), R = new Rng(o.seed), ps = new Particles({ rng: R, ground: () => 0, sparks: o.sparks }), lights = new Lights();
-  // smears: the tail starts where the fist was, pulled forward until it no longer sticks out behind his back
+  // smears: the tail starts where the fist was, pulled forward until it no longer sticks out behind the back
   const to = jointAt(DRIVE, "handN"), from = between(jointAt(LOAD, "handN"), to, 0.3), colors = limbColors(DRIVE);
   const hitX = jointAt(STRIKE, "handN")[0] + 2;
   let t = 0, burst = false;

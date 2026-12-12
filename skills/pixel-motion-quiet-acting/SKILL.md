@@ -1,12 +1,15 @@
 ---
 name: pixel-motion-quiet-acting
-description: Use when a pixelfx act has no blow in it (standing, idle, breathing, shifting weight, looking round, a slow turn), or when a slow move crawls, shimmers, slides or reads as "turn, stop, turn"
+description: "Use when a pixelfx act has no blow in it (standing, idle, breathing, shifting weight, looking round, a slow turn), or when a slow move crawls, shimmers, slides or reads as \"turn, stop, turn\". 待機、呼吸、体重移動、見回す、ゆっくり振り向く、ゆっくりの動きがちらつく・這う時。"
+license: MIT
+compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
+metadata:
+  family: pixel-motion
 ---
-
 
 # Quiet acting
 
-Slow does not mean many in-betweens. At 24 x 38 px a slow move is **a few drawings held for a long, uneven time**; an eased segment across it redraws the body every step with 1-2 px of difference and the eye sees crawling pixels, not a man turning.
+Slow does not mean many in-betweens. At 24 x 38 px a slow move is **a few drawings held for a long, uneven time**; an eased segment across it redraws the body every step with 1-2 px of difference and the eye sees crawling pixels, not a figure turning.
 
 **REQUIRED BACKGROUND:** pixel-motion-timing (steps, `"snap"`), pixel-motion-review (`measure.mjs`).
 

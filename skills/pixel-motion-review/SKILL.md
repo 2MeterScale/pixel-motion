@@ -1,6 +1,10 @@
 ---
 name: pixel-motion-review
-description: Use when a pixel-art character animation (a pixelfx act) has been written or changed and is about to be shown, reported as done, or compared with another version - and whenever judging motion from a strip of frames alone.
+description: "Use when a pixel-art character animation (a pixelfx act) has been written or changed and is about to be shown, reported as done, or compared with another version - and whenever judging motion from a strip of frames alone. アニメを見せる前・完成報告の前に数値で測る、コマ列だけで動きを判断しそうな時。"
+license: MIT
+compatibility: "Animation rules apply to any frame-by-frame pixel art. The scripts need Node.js 18+ and a checkout of patch-gg/pixelfx (MIT); they read files and run shell commands only."
+metadata:
+  family: pixel-motion
 ---
 
 # Pixel motion: review by numbers
@@ -24,7 +28,7 @@ node tools/act.mjs <category>/<name> --step 0.0333 --from -0.07 --to 0.2 --cols 
 node tools/check.mjs                                          # the library's own checks
 ```
 
-Look at both strips (Read the PNGs). In the fine strip check three frames: the drawing before the blow, the smear, the contact.
+Look at both strips (open the PNG images). In the fine strip check three frames: the drawing before the blow, the smear, the contact.
 
 ## Reading `measure.mjs`
 
@@ -58,7 +62,7 @@ strips: <path 12 fps>, <path fine>
 | "The 12 fps strip looks fine" | The blow lasts 33-67 ms. It is not on that strip |
 | "Every key is on the 1/12 grid so each pose is one drawing" | That is the fault: equal holds |
 | "The flag is a false positive for my move" | Then say which rule the move breaks on purpose, in the report slot |
-| "A finer strip costs a round" | It is one command; a re-do after review costs more |
+| "A finer strip costs a round" | It is one command; a re-do after the reviewer sees it costs more |
 | "The numbers pass, so it looks good" | Numbers find faults; only the strips show whether the poses read. Do both |
 
 ## Limits
