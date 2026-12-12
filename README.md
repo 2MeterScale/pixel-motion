@@ -6,6 +6,8 @@ Agent skills (Agent Skills format, usable from any compatible agent harness) for
 
 Each skill is a folder with a `SKILL.md` (Agent Skills format). Install all nine side by side in one skills directory, keeping the real files in one place and linking to them.
 
+Tested in Claude Code. The other tools in this table read the same format; their paths were checked against each tool's docs, not run.
+
 | Harness | Project | User |
 |---|---|---|
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` |
